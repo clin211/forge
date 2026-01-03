@@ -1,0 +1,193 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://forge.dev/schemas/template-meta.json",
+  "title": "Template Metadata",
+  "description": "Forge 模板元数据定义",
+  "type": "object",
+  "required": [
+    "name",
+    "displayName",
+    "description",
+    "version",
+    "author",
+    "tags",
+    "category",
+    "priority",
+    "prompts",
+    "replacements"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "模板唯一标识"
+    },
+    "displayName": {
+      "type": "string",
+      "minLength": 1,
+      "description": "模板显示名称"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "description": "模板描述"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+",
+      "description": "模板版本（语义化版本）"
+    },
+    "author": {
+      "type": "string",
+      "description": "作者"
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "description": "标签"
+    },
+    "category": {
+      "type": "string",
+      "enum": ["backend", "frontend", "fullstack", "mobile", "cli", "library"],
+      "description": "分类"
+    },
+    "priority": {
+      "type": "number",
+      "minimum": 0,
+      "description": "优先级（数值越大越靠前）"
+    },
+    "prompts": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/prompt" },
+      "description": "交互式提示"
+    },
+    "variables": {
+      "type": "object",
+      "additionalProperties": { "type": "string" },
+      "description": "模板变量"
+    },
+    "replacements": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/replacementRule" },
+      "minItems": 1,
+      "description": "替换规则"
+    },
+    "renames": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/renameRule" },
+      "description": "重命名规则"
+    },
+    "conditionalFiles": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/conditionalFileRule" },
+      "description": "条件文件规则"
+    },
+    "postCreate": {
+      "type": "object",
+      "properties": {
+        "commands": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "messages": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "description": "创建后操作"
+    },
+    "hooks": {
+      "$ref": "#/definitions/hooksConfig"
+    }
+  },
+  "definitions": {
+    "prompt": {
+      "type": "object",
+      "required": ["name", "type", "message"],
+      "properties": {
+        "name": { "type": "string" },
+        "type": {
+          "enum": ["input", "confirm", "checkbox", "list", "password"]
+        },
+        "message": { "type": "string" },
+        "default": { "type": ["string", "boolean", "array"] },
+        "validate": { "type": "string" },
+        "transform": { "type": "string" },
+        "choices": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "value": {},
+              "description": { "type": "string" }
+            }
+          }
+        },
+        "when": { "type": "string" }
+      }
+    },
+    "replacementRule": {
+      "type": "object",
+      "required": ["pattern", "rules"],
+      "properties": {
+        "pattern": { "type": "string" },
+        "rules": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/replacement" }
+        },
+        "useRegex": { "type": "boolean" }
+      }
+    },
+    "replacement": {
+      "type": "object",
+      "required": ["from", "to"],
+      "properties": {
+        "from": { "type": "string" },
+        "to": { "type": "string" },
+        "useRegex": { "type": "boolean" },
+        "flags": { "type": "string" }
+      }
+    },
+    "renameRule": {
+      "type": "object",
+      "required": ["from", "to"],
+      "properties": {
+        "from": { "type": "string" },
+        "to": { "type": "string" }
+      }
+    },
+    "conditionalFileRule": {
+      "type": "object",
+      "required": ["condition", "files"],
+      "properties": {
+        "condition": { "type": "string" },
+        "files": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "hooksConfig": {
+      "type": "object",
+      "properties": {
+        "preCreate": { "$ref": "#/definitions/hook" },
+        "postCreate": { "$ref": "#/definitions/hook" },
+        "preCopy": { "$ref": "#/definitions/hook" },
+        "postCopy": { "$ref": "#/definitions/hook" },
+        "preReplace": { "$ref": "#/definitions/hook" },
+        "postReplace": { "$ref": "#/definitions/hook" },
+        "preRename": { "$ref": "#/definitions/hook" },
+        "postRename": { "$ref": "#/definitions/hook" }
+      }
+    },
+    "hook": {
+      "type": "object",
+      "properties": {
+        "file": { "type": "string" },
+        "script": { "type": "string" }
+      }
+    }
+  }
+}

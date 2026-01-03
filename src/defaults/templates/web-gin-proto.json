@@ -1,0 +1,172 @@
+{
+  "$schema": "../../../schemas/template-meta.json",
+  "name": "web-gin-proto",
+  "displayName": "Gin 企业级项目模板",
+  "description": "基于 Gin 框架的 Go 企业级项目脚手架，包含完整的分层架构、配置管理、日志、中间件等",
+  "version": "1.0.0",
+  "author": "Forest",
+  "tags": ["go", "gin", "api", "rest", "grpc"],
+  "category": "backend",
+  "priority": 100,
+
+  "source": {
+    "type": "git",
+    "url": "https://github.com/clin211/gin-enterprise-template.git",
+    "branch": "main"
+  },
+
+  "prompts": [
+    {
+      "name": "moduleName",
+      "type": "input",
+      "message": "Go Module 路径",
+      "default": "github.com/your-org/{{projectName}}",
+      "validate": "modulePath",
+      "transform": "trim"
+    },
+    {
+      "name": "serviceName",
+      "type": "input",
+      "message": "服务名称",
+      "default": "{{projectName}}-apiserver",
+      "transform": "trim"
+    },
+    {
+      "name": "port",
+      "type": "input",
+      "message": "服务监听端口",
+      "default": "5555",
+      "validate": "port",
+      "transform": "trim"
+    }
+  ],
+
+  "variables": {
+    "SERVICE_NAME": "{{serviceName}}",
+    "DB_NAME": "{{snakecase projectName}}_db",
+    "PORT": "{{port}}"
+  },
+
+  "replacements": [
+    {
+      "pattern": "**/*.go",
+      "rules": [
+        { "from": "github.com/clin211/gin-enterprise-template", "to": "{{moduleName}}" },
+        { "from": "gin-enterprise-template-apiserver", "to": "{{SERVICE_NAME}}" }
+      ]
+    },
+    {
+      "pattern": "go.mod,**/go.mod",
+      "rules": [
+        { "from": "github.com/clin211/gin-enterprise-template", "to": "{{moduleName}}" }
+      ]
+    },
+    {
+      "pattern": "Makefile,**/Makefile",
+      "rules": [
+        { "from": "github.com/clin211/gin-enterprise-template", "to": "{{moduleName}}" },
+        { "from": "ROOT_PACKAGE=.*", "to": "ROOT_PACKAGE={{moduleName}}", "useRegex": true }
+      ]
+    },
+    {
+      "pattern": "**/docker-compose.env.yml",
+      "rules": [
+        { "from": "cs-pedia", "to": "{{DB_NAME}}" },
+        { "from": "gin-enterprise-template_net", "to": "{{projectName}}_net" }
+      ]
+    },
+    {
+      "pattern": "**/configs.yaml",
+      "rules": [
+        { "from": "cs-pedia", "to": "{{DB_NAME}}" },
+        { "from": "0\\.0\\.0\\.0:5557", "to": "0.0.0.0:{{PORT}}", "useRegex": true }
+      ]
+    },
+    {
+      "pattern": "**/README.md",
+      "rules": [
+        { "from": "gin-enterprise-template", "to": "{{projectName}}" }
+      ]
+    },
+    {
+      "pattern": "**/*.yaml",
+      "rules": [
+        { "from": "gin-enterprise-template", "to": "{{projectName}}" }
+      ]
+    },
+    {
+      "pattern": "**/*.yml",
+      "rules": [
+        { "from": "gin-enterprise-template", "to": "{{projectName}}" }
+      ]
+    },
+    {
+      "pattern": "**/*.sh",
+      "rules": [
+        { "from": "gin-enterprise-template", "to": "{{projectName}}" }
+      ]
+    },
+    {
+      "pattern": "Dockerfile,**/Dockerfile",
+      "rules": [
+        { "from": "gin-enterprise-template", "to": "{{projectName}}" }
+      ]
+    }
+  ],
+
+  "renames": [
+    {
+      "from": "cmd/gin-enterprise-template-apiserver",
+      "to": "cmd/{{SERVICE_NAME}}"
+    },
+    {
+      "from": "configs/gin-enterprise-template.sql",
+      "to": "configs/{{projectName}}.sql"
+    },
+    {
+      "from": "build/docker/*/docker-compose.yml",
+      "to": "build/docker/{{SERVICE_NAME}}/docker-compose.yml"
+    }
+  ],
+
+  "postCreate": {
+    "commands": [
+      "go mod tidy",
+      "make protoc",
+      "go mod tidy"
+    ],
+    "messages": [
+      "",
+      "✨ 项目 {{projectName}} 创建成功！",
+      "",
+      "📦 本项目通过 Makefile 进行管理，接下来请按以下步骤操作：",
+      "",
+      "1️⃣  进入项目目录：",
+      "   cd {{projectName}}",
+      "",
+      "2️⃣  安装依赖工具（首次运行）：",
+      "   make deps",
+      "",
+      "3️⃣  下载 Go 模块依赖：",
+      "   go mod tidy",
+      "",
+      "4️⃣  生成 Wire 依赖注入代码：",
+      "   make generate",
+      "",
+      "5️⃣  配置数据库：",
+      "   编辑 ./configs/configs.yaml，配置 PostgreSQL 和 Redis 连接信息",
+      "   创建数据库: createdb {{DB_NAME}}",
+      "",
+      "6️⃣  构建项目：",
+      "   make build",
+      "",
+      "7️⃣  启动服务：",
+      "   ./_output/platforms/$(go env GOOS)/$(go env GOARCH)/{{SERVICE_NAME}} --config ./configs/configs.yaml",
+      "",
+      "8️⃣  健康检查：",
+      "   curl http://localhost:{{PORT}}/healthz",
+      "",
+      "💡 提示：使用 'make help' 查看所有可用命令"
+    ]
+  }
+}

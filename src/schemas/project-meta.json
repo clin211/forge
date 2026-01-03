@@ -1,0 +1,84 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://forge.dev/schemas/project-meta.json",
+  "title": "Project Metadata",
+  "description": "Forge 项目元数据定义（由 forge CLI 自动生成）",
+  "type": "object",
+  "required": [
+    "name",
+    "displayName",
+    "description",
+    "version",
+    "author",
+    "moduleName",
+    "serviceName",
+    "createdAt",
+    "template"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Schema 引用"
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "项目名称"
+    },
+    "displayName": {
+      "type": "string",
+      "minLength": 1,
+      "description": "项目显示名称"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "description": "项目描述"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+",
+      "description": "项目版本（继承自模板）"
+    },
+    "author": {
+      "type": "string",
+      "description": "作者（继承自模板）"
+    },
+    "moduleName": {
+      "type": "string",
+      "description": "Go Module 路径"
+    },
+    "serviceName": {
+      "type": "string",
+      "description": "服务名称"
+    },
+    "databaseName": {
+      "type": "string",
+      "description": "数据库名称"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "项目创建时间（ISO 8601 格式）"
+    },
+    "template": {
+      "type": "object",
+      "required": ["name", "version"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "使用的模板名称"
+        },
+        "version": {
+          "type": "string",
+          "description": "使用的模板版本"
+        },
+        "source": {
+          "type": "string",
+          "description": "模板源 URL"
+        }
+      },
+      "description": "使用的模板信息"
+    }
+  }
+}
