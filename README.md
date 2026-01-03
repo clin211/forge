@@ -159,6 +159,7 @@ forge template list --json
 ```
 
 输出示例：
+
 ```
 可用模板:
 
@@ -176,6 +177,7 @@ forge create
 ```
 
 这将启动交互式向导，引导你完成项目创建：
+
 1. **选择模板** - 从可用模板列表中选择
 2. **输入项目名称** - 输入你的项目名称
 3. **配置参数** - 根据模板要求输入相关配置
@@ -259,6 +261,7 @@ forge template info web-gin-proto
 ```
 
 输出示例：
+
 ```
 Gin 企业级项目模板 (web-gin-proto)
 
@@ -362,6 +365,7 @@ forge create [name] [options]
 ```
 
 **参数:**
+
 - `name` - 项目名称（可选，默认使用当前目录名）
 
 **选项:** 见上文 [创建选项详解](#创建选项详解)
@@ -525,7 +529,7 @@ template-name/
 |------|------|------|
 | `{{projectName}}` | 项目名称 | my-api |
 | `{{gitUser}}` | Git 用户名 | John Doe |
-| `{{gitEmail}}` | Git 邮箱 | john@example.com |
+| `{{gitEmail}}` | Git 邮箱 | <john@example.com> |
 | `{{OS}}` | 操作系统 | darwin |
 | `{{arch}}` | 系统架构 | x64 |
 
@@ -636,6 +640,7 @@ forge template add https://github.com/user/template.git
 ### Q: 模板存储在哪里？
 
 A: 所有 forge 相关数据都存储在 `~/.forge/` 目录下：
+
 - `~/.forge/configs.json` - 配置文件
 - `~/.forge/templates/` - 模板缓存
 - `~/.forge/cache/` - 下载缓存
@@ -689,19 +694,3 @@ MIT © [Your Name]
 - [Listr2](https://www.npmjs.com/package/listr2) - 任务进度展示
 - [Handlebars](https://www.npmjs.com/package/handlebars) - 模板引擎
 - [Chalk](https://www.npmjs.com/package/chalk) - 终端输出美化
-
----
-
-## 联系方式
-
-- **Issues**: [GitHub Issues](https://github.com/your-org/forge/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/your-org/forge/discussions)
-- **Email**: your-email@example.com
-
----
-
-<div align="center">
-
-**Made with ❤️ by [Your Name]**
-
-</div>
